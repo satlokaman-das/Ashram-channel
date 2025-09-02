@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ashram Channels</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome (icons for FB/IG/YT/Pinterest) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+    <style>
+      /* ---------- Page layout & background ---------- */
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.07);
+        --glass-strong: rgba(255, 255, 255, 0.14);
+        --text-muted: rgba(255, 255, 255, 0.9);
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(
+          180deg,
+          #0f2027 0%,
+          #203a43 40%,
+          #2c5364 100%
+        );
+        color: white;
+        overflow-x: hidden;
+      }
+
+      #particles-js {
+        position: fixed;
+        inset: 0;
+        background: #800000d9;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .app-wrap {
+        position: relative;
+        z-index: 2;
+        padding: 18px 16px 80px;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        font-weight: 900px;
+        letter-spacing: 0.6px;
+        margin-bottom: 12px;
+        font-size: clamp(20px, 4vw, 28px);
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        margin: 0 auto 18px;
+        width: calc(100% - 32px);
+        background: var(--glass-bg);
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+      }
+      .search-bar input {
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: var(--text-muted);
+        width: 100%;
+        font-size: 0.95rem;
+      }
+      .search-bar .fa-search {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .platform-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 120px;
+        border-radius: 18px;
+        background: var(--glass-bg);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease;
+        position: relative;
+      }
+      .platform-card:hover {
+        transform: translateY(-6px);
+        background: var(--glass-strong);
+      }
+
+      .platform-icon {
+        font-size: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+      }
+      .platform-icon svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+
+      .modal-content {
+        background: rgba(150, 9, 9, 0.271);
+        border: 1px solid rgba(255, 255, 255, 0.21);
+        backdrop-filter: blur(18px);
+        color: var(--text-muted);
+        border-radius: 14px;
+      }
+      .modal-title {
+        font-weight: 700;
+        color: white;
+      }
+
+      .list-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        margin-bottom: 9px;
+        text-decoration: none;
+        color: var(--text-muted);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      .list-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .edit-btn {
+        border: none;
+        background: rgba(255, 255, 255, 0.06);
+        color: white;
+        padding: 6px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="particles-js"></div>
+
+    <div class="app-wrap">
+      <header
+        style="
+          font-weight: bold;
+          font-size: 30px;
+          text-align: center;
+          margin-bottom: 10px;
+          font-weight: 800;
+        "
+      >
+        ASHRAM Channels
+      </header>
+
+      <p
+        style="
+          text-align: center;
+          font-size: 25px;
+          margin: 0;
+          color: #ffcc00;
+          font-weight: 800;
+        "
+      >
+        जय बन्दी छोड़ की
+      </p>
+      <p
+        style="
+          text-align: center;
+          font-size: 18px;
+          margin: 0 0 15px 0;
+          color: #fff;
+          font-weight: 800;
+        "
+      >
+        सतगुरु देव की जय
+      </p>
+
+      <div class="search-bar">
+        <i class="fa fa-search"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search platforms or channel names..."
+        />
+      </div>
+
+      <div id="grid" class="icon-grid"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="platformModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="modalTitle">Platform</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="stateList">
+              <h6>STATE IDs</h6>
+              <div id="stateIds"></div>
+            </div>
+            <div style="margin-top: 12px">
+              <h6>ASHRAM IDs</h6>
+              <div id="ashramIds"></div>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-light" id="openAllBtn">
+              Open all links
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const channels = {
+        facebook: {
+          title: "Facebook",
+          iconType: "fa",
+          icon: "fa-facebook-f",
+          stateIDs: [
+            {
+              name: "SA News Delhi",
+              link: "https://www.facebook.com/share/1A5hoYFGzQ/?mibextid=qi2Omg",
+            },
+            {
+              name: "Satlok Ashram Mundka",
+              link: "https://www.facebook.com/share/15tguzr9Lv/?mibextid=qi2Omg",
+            },
+          ],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://www.facebook.com/share/193jucknCp/?mibextid=qi2Omg",
+            },
+            {
+              name: "Satlok Ashram",
+              link: "https://www.facebook.com/share/16UiPhoDFT/?mibextid=qi2Omg",
+            },
+            {
+              name: "Al Kabir Islamic",
+              link: "https://www.facebook.com/share/19ve9FBnHQ/?mibextid=qi2Omg",
+            },
+            {
+              name: "SA News Channel",
+              link: "https://www.facebook.com/share/19GGFLC57b/?mibextid=qi2Omg",
+            },
+            {
+              name: "Annapruna Muhim",
+              link: "https://www.facebook.com/share/1795BTNfGk/",
+            },
+          ],
+        },
+        youtube: {
+          title: "YouTube",
+          iconType: "fa",
+          icon: "fa-youtube",
+          stateIDs: [
+            {
+              name: "SA News Delhi",
+              link: "https://youtube.com/@sanewsdelhi?si=jFDxtqS17GjtHdu2",
+            },
+            {
+              name: "Satlok Ashram Mundka",
+              link: "https://youtube.com/@delhisatlokashram?si=SK3WltgPJeWPPBSU",
+            },
+          ],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://youtube.com/@saintrampaljimaharaj?si=qOjbc8KSsxXUAamv",
+            },
+            {
+              name: "Satlok Ashram",
+              link: "https://youtube.com/@satlokashram?si=BXplWj7vGRke9p-y",
+            },
+            {
+              name: "SA News Channel",
+              link: "https://youtube.com/@satlokashramnewschannel?si=PX-G2eZhcHdCyCz7",
+            },
+            {
+              name: "Annapurna Muhim",
+              link: "https://youtube.com/@annapurnamuhimofficial?si=_Wu5EpWYGEimObKM",
+            },
+            {
+              name: "Al Kabir Islamic",
+              link: "https://youtube.com/@alkabirislamic?si=swuPUSwaDtdJt32Y",
+            },
+          ],
+        },
+        instagram: {
+          title: "Instagram",
+          iconType: "fa",
+          icon: "fa-instagram",
+          stateIDs: [
+            {
+              name: "SA News Delhi",
+              link: "https://www.instagram.com/delhisanews?igsh=MTNzMnNjZW52OXFkdA==",
+            },
+            {
+              name: "Satlok Ashram Mundka",
+              link: "https://www.instagram.com/samundkadelhi?igsh=MTAwZ2pmZTg2czFocA==",
+            },
+          ],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://www.instagram.com/spiritualleadersaintrampalji?igsh=MWwxZ2ZzaHhoZXppNg==",
+            },
+            {
+              name: "Satlok Ashram",
+              link: "https://www.instagram.com/satlokashram001?igsh=MTA1NnM5c2pyNHlydg==",
+            },
+            {
+              name: "SA News Channel",
+              link: "https://www.instagram.com/sanewschannel?igsh=Y3RnMWt6cjgzazZt",
+            },
+            {
+              name: "Al Kabir Islamic",
+              link: "https://www.instagram.com/al_kabir_islamic?igsh=MTJpbGZ5cXZ1NmFldA==",
+            },
+            {
+              name: "Annapruna Muhim",
+              link: "https://www.instagram.com/annapurnamuhim?igsh=MXBkMmwxdGxoZTUxMQ==",
+            },
+          ],
+        },
+        twitter: {
+          title: "X (Twitter)",
+          iconType: "svg",
+          icon: "x",
+          stateIDs: [
+            {
+              name: "SA News Delhi",
+              link: "https://x.com/sanewsdelhi?t=izOYfZzRiD0mWLvgMPo4Eg&s=08",
+            },
+            {
+              name: "Satlok Ashram Mundka",
+              link: "https://x.com/sadelhimundka?t=7FkKfGr6DXDEoAiyhEKrfg&s=08",
+            },
+          ],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://x.com/SaintRampalJiM?t=jIfwux_BQR9oEFobWE-kaA&s=08",
+            },
+            {
+              name: "SA News Channel",
+              link: "https://x.com/SatlokChannel?t=n-YQYjvjCSa7-KyC3mzkLA&s=08",
+            },
+            {
+              name: "Satlok Ashram",
+              link: "https://x.com/SatlokAshram?t=F6neUGwGMmXTszNPzHqVng&s=09",
+            },
+            {
+              name: "Al kabir Islamic",
+              link: "https://x.com/AlKabirIslamic?t=3ICFp3jcXe3ucphLj90v-g&s=09",
+            },
+            {
+              name: "Annapruna Muhim",
+              link: "https://x.com/AnnapurnaMuhim?t=Uxom0vEyf6OWfaeXyvDaaA&s=09",
+            },
+          ],
+        },
+        pinterest: {
+          title: "Pinterest",
+          iconType: "fa",
+          icon: "fa-pinterest",
+          stateIDs: [],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://pin.it/ZpBndRmzj",
+            },
+            { name: "SA News Channel", link: "https://pin.it/50DMhu97b" },
+            { name: "Al Kabir Islamic", link: "https://pin.it/7vcifQecR" },
+            { name: "Satlok Ashram", link: "https://pin.it/2TWDoyDQm" },
+          ],
+        },
+        threads: {
+          title: "Threads",
+          iconType: "svg",
+          icon: "threads",
+          stateIDs: [
+            {
+              name: "SA News Delhi",
+              link: "https://www.threads.net/@delhisanews",
+            },
+            {
+              name: "Satlok Ashram Mundka",
+              link: "https://www.threads.net/@samundkadelhi",
+            },
+          ],
+          ashramIDs: [
+            {
+              name: "Spiritual Leader Sant Rampal Ji",
+              link: "https://www.threads.net/@spiritualleadersaintrampalji",
+            },
+            {
+              name: "Satlok Ashram",
+              link: "https://www.threads.net/@satlokashram001",
+            },
+            {
+              name: "SA News Channel",
+              link: "https://www.threads.net/@sanewschannel",
+            },
+            {
+              name: "Al Kabir Islamic",
+              link: "https://www.threads.net/@al_kabir_islamic",
+            },
+            {
+              name: "Annapruna Muhim",
+              link: "https://www.threads.com/@annapurnamuhim",
+            },
+          ],
+        },
+      };
+
+      const grid = document.getElementById("grid");
+
+      function createPlatformCard(key, data) {
+        const el = document.createElement("div");
+        el.className = "platform-card";
+        el.dataset.key = key;
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "platform-icon";
+
+        if (data.iconType === "fa") {
+          const i = document.createElement("i");
+          i.className = `fab ${data.icon}`;
+          i.style.fontSize = "40px";
+          iconWrap.appendChild(i);
+        } else if (data.iconType === "svg") {
+          if (data.icon === "x") {
+            iconWrap.innerHTML = `<svg viewBox="0 0 24 24" fill="white"><path d="M18.36 2H21.68L14.4 10.62L23 22H16.5L11.67 15.45L6.13 22H2.81L10.5 12.86L2.25 2H8.93L13.26 7.97L18.36 2Z"/></svg>`;
+          } else if (data.icon === "threads") {
+            iconWrap.innerHTML = `<svg viewBox="0 0 512 512" fill="white"><path d="M256 32C132 32 32 132 32 256s100 224 224 224 224-100 224-224S380 32 256 32zm94 323c-24 29-60 45-107 45-74 0-129-49-129-115h64c0 34 29 56 69 56 27 0 47-8 60-25 10-13 15-32 15-57 0-23-6-41-17-54-12-14-29-21-52-21-20 0-37 6-49 19-9 9-14 21-17 36H124c2-36 15-66 40-87 23-19 53-29 89-29 42 0 75 12 100 37 24 23 36 56 36 99 0 45-12 81-36 109z"/></svg>`;
+          }
+        }
+
+        el.appendChild(iconWrap);
+        el.addEventListener("click", () => openPlatformModal(key));
+        return el;
+      }
+
+      Object.keys(channels).forEach((k) =>
+        grid.appendChild(createPlatformCard(k, channels[k]))
+      );
+
+      // Bootstrap modals
+      const bsModal = new bootstrap.Modal(
+        document.getElementById("platformModal")
+      );
+      const modalTitle = document.getElementById("modalTitle");
+      const stateIds = document.getElementById("stateIds");
+      const ashramIds = document.getElementById("ashramIds");
+      const openAllBtn = document.getElementById("openAllBtn");
+
+      function openPlatformModal(platformKey) {
+        const data = channels[platformKey];
+        modalTitle.textContent = data.title;
+
+        stateIds.innerHTML = "";
+        data.stateIDs.forEach((item) => {
+          const a = document.createElement("a");
+          a.className = "list-link";
+          a.href = item.link;
+          a.target = "_blank";
+          a.textContent = item.name;
+          stateIds.appendChild(a);
+        });
+
+        ashramIds.innerHTML = "";
+        data.ashramIDs.forEach((item) => {
+          const a = document.createElement("a");
+          a.className = "list-link";
+          a.href = item.link;
+          a.target = "_blank";
+          a.textContent = item.name;
+          ashramIds.appendChild(a);
+        });
+
+        bsModal.show();
+      }
+
+      // 🔍 Search results modal
+      const searchModalHtml = `
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Search Results</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="searchResults"></div>
+      </div>
+    </div>
+  </div>`;
+      document.body.insertAdjacentHTML("beforeend", searchModalHtml);
+      const searchModal = new bootstrap.Modal(
+        document.getElementById("searchModal")
+      );
+      const searchResults = document.getElementById("searchResults");
+
+      document.getElementById("searchInput").onkeypress = (e) => {
+        if (e.key === "Enter") {
+          const q = e.target.value.toLowerCase().trim();
+          searchResults.innerHTML = "";
+          if (!q) return;
+
+          let found = [];
+          Object.entries(channels).forEach(([key, c]) => {
+            c.stateIDs.forEach((s) => {
+              if (s.name.toLowerCase().includes(q)) {
+                found.push({ platform: c.title, type: "STATE", ...s });
+              }
+            });
+            c.ashramIDs.forEach((a) => {
+              if (a.name.toLowerCase().includes(q)) {
+                found.push({ platform: c.title, type: "ASHRAM", ...a });
+              }
+            });
+          });
+
+          if (found.length === 0) {
+            searchResults.innerHTML = `<p>No results found</p>`;
+          } else {
+            found.forEach((f) => {
+              const a = document.createElement("a");
+              a.className = "list-link";
+              a.href = f.link;
+              a.target = "_blank";
+              a.innerHTML = `<span>${f.name}</span><small>[${f.platform} - ${f.type}]</small>`;
+              searchResults.appendChild(a);
+            });
+          }
+          searchModal.show();
+        }
+      };
+
+      // Particles background
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 60, density: { enable: true, value_area: 700 } },
+          color: { value: "#ffffff" },
+          shape: { type: "circle" },
+          opacity: { value: 0.35 },
+          size: { value: 3 },
+          line_linked: {
+            enable: true,
+            distance: 140,
+            color: "#ffffff",
+            opacity: 0.15,
+            width: 1,
+          },
+          move: { enable: true, speed: 1.6 },
+        },
+        interactivity: {
+          events: { onhover: { enable: true, mode: "repulse" } },
+          modes: { repulse: { distance: 100 } },
+        },
+        retina_detect: true,
+      });
+    </script>
+  </body>
+</html>
